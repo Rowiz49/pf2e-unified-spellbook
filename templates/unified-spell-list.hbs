@@ -1,3 +1,61 @@
+<div class="usb-filter-bar" style="display:none;">
+  <div class="usb-filter-top">
+    <div class="usb-search-wrap">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input
+        type="text"
+        class="usb-search-input"
+        placeholder="{{localize "pf2e-unified-spellbook.Filter.SearchPlaceholder"}}"
+        autocomplete="off"
+      />
+    </div>
+    <button type="button" class="usb-clear-btn" data-filter-clear hidden>
+      <i class="fa-solid fa-xmark"></i>
+      <span>{{localize "pf2e-unified-spellbook.Filter.Clear"}}</span>
+    </button>
+  </div>
+
+  <div class="usb-filter-pills">
+    <div class="usb-pill-group" role="group" aria-label="Casting Time">
+      <button type="button" class="usb-pill-btn is-action" data-filter-action="1" data-tooltip="{{localize "pf2e-unified-spellbook.Filter.Action1Hint"}}"><span class="action-glyph">1</span></button>
+      <button type="button" class="usb-pill-btn is-action" data-filter-action="2" data-tooltip="{{localize "pf2e-unified-spellbook.Filter.Action2Hint"}}"><span class="action-glyph">2</span></button>
+      <button type="button" class="usb-pill-btn is-action" data-filter-action="3" data-tooltip="{{localize "pf2e-unified-spellbook.Filter.Action3Hint"}}"><span class="action-glyph">3</span></button>
+      <button type="button" class="usb-pill-btn is-action" data-filter-action="reaction" data-tooltip="{{localize "pf2e-unified-spellbook.Filter.ActionReactionHint"}}"><span class="action-glyph">R</span></button>
+    </div>
+
+    <div class="usb-pill-group" role="group" aria-label="Defense">
+      <button type="button" class="usb-pill-btn is-ac" data-filter-defense="ac">{{localize "pf2e-unified-spellbook.Filter.AC"}}</button>
+      <button type="button" class="usb-pill-btn is-fortitude" data-filter-defense="fortitude">{{localize "pf2e-unified-spellbook.Filter.Fort"}}</button>
+      <button type="button" class="usb-pill-btn is-reflex" data-filter-defense="reflex">{{localize "pf2e-unified-spellbook.Filter.Ref"}}</button>
+      <button type="button" class="usb-pill-btn is-will" data-filter-defense="will">{{localize "pf2e-unified-spellbook.Filter.Will"}}</button>
+    </div>
+
+    <button type="button" class="usb-pill-btn usb-pill-standalone is-area" data-filter-area>
+      {{localize "pf2e-unified-spellbook.Filter.Area"}}
+    </button>
+
+    <div class="usb-pill-group" role="group" aria-label="Minimum Range">
+      <button type="button" class="usb-pill-btn is-range" data-filter-range="30" data-tooltip="{{localize "pf2e-unified-spellbook.Filter.Range30Hint"}}">{{localize "pf2e-unified-spellbook.Filter.Range30"}}</button>
+      <button type="button" class="usb-pill-btn is-range" data-filter-range="60" data-tooltip="{{localize "pf2e-unified-spellbook.Filter.Range60Hint"}}">{{localize "pf2e-unified-spellbook.Filter.Range60"}}</button>
+      <button type="button" class="usb-pill-btn is-range" data-filter-range="90" data-tooltip="{{localize "pf2e-unified-spellbook.Filter.Range90Hint"}}">{{localize "pf2e-unified-spellbook.Filter.Range90"}}</button>
+    </div>
+
+    <div class="usb-pill-group" role="group" aria-label="Intent">
+      <button type="button" class="usb-pill-btn is-offensive" data-filter-intent="offensive">{{localize "pf2e-unified-spellbook.Filter.Offensive"}}</button>
+      <button type="button" class="usb-pill-btn is-support" data-filter-intent="support">{{localize "pf2e-unified-spellbook.Filter.Support"}}</button>
+    </div>
+
+    <button
+      type="button"
+      class="usb-pill-btn usb-pill-standalone is-available"
+      data-filter-available
+      data-tooltip="{{localize "pf2e-unified-spellbook.Filter.AvailableHint"}}"
+    >
+      {{localize "pf2e-unified-spellbook.Filter.Available"}}
+    </button>
+  </div>
+</div>
+
 <ol class="spellcastingEntry-list directory-list unified-spell-list" style="display:none; margin-bottom:8px;">
 
   {{#each ranks}}
@@ -113,6 +171,14 @@
           data-entry-id="{{entryId}}"
           data-cast-rank="{{castRank}}"
           data-group-id="{{groupId}}"
+          data-spell-name="{{searchName}}"
+          data-spell-traits="{{searchTraits}}"
+          data-actions="{{actionTokens}}"
+          data-defense="{{defenseTypes}}"
+          data-range-feet="{{rangeFeet}}"
+          data-has-area="{{#if hasArea}}true{{else}}false{{/if}}"
+          data-intent="{{intent}}"
+          data-expended="{{#if (unifiedOr expended (unifiedAnd isAnimistVesselSpell (unifiedNot isPrimaryAnimistVesselSpell)))}}true{{else}}false{{/if}}"
           {{#if slotId}}data-slot-id="{{slotId}}"{{/if}}
           {{#if (unifiedOr expended (unifiedAnd isAnimistVesselSpell (unifiedNot isPrimaryAnimistVesselSpell)))}}data-slot-expended=""{{/if}}
         >
@@ -126,13 +192,20 @@
             <h4 class="name">
               <a data-action="toggle-summary">{{name}}</a>
               <span class="action-glyph">{{actions}}</span>
+              {{#if areaLabel}}
+                <span class="usb-area-badge" data-tooltip="{{areaLabel}}">{{areaLabel}}</span>
+              {{/if}}
               {{#if isFocusCantrip}}
-                <span style="font-size: 0.65em; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; background: var(--color-background-info); color: var(--color-text-info); border: 1px solid rgba(0, 0, 0, 0.2); border-radius: 3px; padding: 1px 5px; vertical-align: middle;">Cantrip</span>
+                <span class="usb-cantrip-badge">Cantrip</span>
               {{/if}}
             </h4>
           </div>
 
-          <div class="defense">{{defense}}</div>
+          <div class="defense usb-defense-cell">
+            {{#each defenses}}
+              <span class="usb-defense-badge is-{{key}}">{{label}}</span>
+            {{/each}}
+          </div>
 
           {{!-- Range / Uses column ────────────────────────────────────────── --}}
           {{#if (unifiedAnd hasUses (unifiedNot (unifiedEq groupId "cantrips")))}}
@@ -201,5 +274,10 @@
     </ol>
   </li>
   {{/each}}{{!-- end ranks --}}
+
+  <li class="usb-empty-state" hidden>
+    <i class="fa-solid fa-filter-circle-xmark"></i>
+    <span>{{localize "pf2e-unified-spellbook.Filter.NoMatches"}}</span>
+  </li>
 
 </ol>

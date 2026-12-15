@@ -1,4 +1,13 @@
-import { getActionGlyph, getDefense } from "./utils.js";
+import {
+  formatSpellArea,
+  getActionCostTokens,
+  getActionGlyph,
+  getDefense,
+  getDefenses,
+  getDefenseTypes,
+  getSpellIntent,
+  getSpellRangeFeet,
+} from "./utils.js";
 
 /**
  * Builds the base view model for a spell.
@@ -9,6 +18,14 @@ import { getActionGlyph, getDefense } from "./utils.js";
  * @returns A view model object with default properties for a spell entry in the unified spell list.
  */
 export function buildBaseViewModel(spell, entryKey, rankKey, overrides = {}) {
+  const defenses = getDefenses(spell);
+  const defenseTypes = getDefenseTypes(spell);
+  const actionTokens = getActionCostTokens(spell.system.time?.value).join(" ");
+  const areaLabel = formatSpellArea(spell.system?.area);
+  const traits = (spell.system?.traits?.value ?? []).map((t) =>
+    String(t).toLowerCase(),
+  );
+
   return {
     _id: spell._id,
     name: spell.name,
@@ -18,8 +35,17 @@ export function buildBaseViewModel(spell, entryKey, rankKey, overrides = {}) {
     slotId: null,
     expended: false,
     actions: getActionGlyph(spell.system.time?.value),
+    actionTokens,
     defense: getDefense(spell),
+    defenses,
+    defenseTypes,
+    areaLabel,
+    hasArea: Boolean(areaLabel),
+    intent: getSpellIntent(spell),
+    searchName: String(spell.name ?? "").toLowerCase(),
+    searchTraits: traits.join(" "),
     range: spell.system.range?.value ?? "",
+    rangeFeet: getSpellRangeFeet(spell),
     isDrawn: false,
     isItem: false,
     itemId: null,

@@ -1,3 +1,7 @@
+function applyColorblindPaletteClass(enabled) {
+  document.body?.classList.toggle("usb-colorblind-palette", Boolean(enabled));
+}
+
 export async function addSettings(MODULE_ID) {
   /*
    * Create setting to show focus spells on top or on bottom
@@ -14,4 +18,17 @@ export async function addSettings(MODULE_ID) {
     filePicker: false, // set true with a String `type` to use a file picker input,
     requiresReload: false, // when changing the setting, prompt the user to reload
   });
+
+  game.settings.register(MODULE_ID, "colorblindPalette", {
+    name: game.i18n.localize("pf2e-unified-spellbook.ColorblindPalette"),
+    hint: game.i18n.localize("pf2e-unified-spellbook.ColorblindPaletteHint"),
+    scope: "client",
+    config: true,
+    type: Boolean,
+    default: false,
+    requiresReload: false,
+    onChange: (value) => applyColorblindPaletteClass(value),
+  });
+
+  applyColorblindPaletteClass(game.settings.get(MODULE_ID, "colorblindPalette"));
 }
