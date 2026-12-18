@@ -1,3 +1,11 @@
+# 2.7.0
+
+- Added filters to the spell view.
+- Added a search bar.
+- Added an option menu to show an optional Area column and optional badge colors to the defense column.
+- Internationalization of new features.
+Thanks to [@chazpls](https://github.com/chazpls) for the contribution!
+
 # 2.6.1
 
 - Fixed all known cantrips appearing as prepared for flexible entries
