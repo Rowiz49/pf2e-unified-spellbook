@@ -1,10 +1,10 @@
 import {
-  formatSpellArea,
   getActionCostTokens,
   getActionGlyph,
   getDefense,
   getDefenses,
   getDefenseTypes,
+  getSpellAreaInfo,
   getSpellIntent,
   getSpellRangeFeet,
 } from "./utils.js";
@@ -21,7 +21,7 @@ export function buildBaseViewModel(spell, entryKey, rankKey, overrides = {}) {
   const defenses = getDefenses(spell);
   const defenseTypes = getDefenseTypes(spell);
   const actionTokens = getActionCostTokens(spell.system.time?.value).join(" ");
-  const areaLabel = formatSpellArea(spell.system?.area);
+  const areaInfo = getSpellAreaInfo(spell.system?.area);
   const traits = (spell.system?.traits?.value ?? []).map((t) =>
     String(t).toLowerCase(),
   );
@@ -39,8 +39,10 @@ export function buildBaseViewModel(spell, entryKey, rankKey, overrides = {}) {
     defense: getDefense(spell),
     defenses,
     defenseTypes,
-    areaLabel,
-    hasArea: Boolean(areaLabel),
+    areaLabel: areaInfo.label,
+    areaShortLabel: areaInfo.shortLabel,
+    areaType: areaInfo.type,
+    hasArea: Boolean(areaInfo.label),
     intent: getSpellIntent(spell),
     searchName: String(spell.name ?? "").toLowerCase(),
     searchTraits: traits.join(" "),

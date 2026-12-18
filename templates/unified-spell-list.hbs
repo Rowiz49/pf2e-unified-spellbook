@@ -1,5 +1,5 @@
 <div class="usb-filter-bar" style="display:none;">
-  <div class="usb-filter-top">
+  <div class="usb-filter-top" hidden>
     <div class="usb-search-wrap">
       <i class="fa-solid fa-magnifying-glass"></i>
       <input
@@ -9,10 +9,6 @@
         autocomplete="off"
       />
     </div>
-    <button type="button" class="usb-clear-btn" data-filter-clear hidden>
-      <i class="fa-solid fa-xmark"></i>
-      <span>{{localize "pf2e-unified-spellbook.Filter.Clear"}}</span>
-    </button>
   </div>
 
   <div class="usb-filter-pills">
@@ -52,6 +48,11 @@
       data-tooltip="{{localize "pf2e-unified-spellbook.Filter.AvailableHint"}}"
     >
       {{localize "pf2e-unified-spellbook.Filter.Available"}}
+    </button>
+
+    <button type="button" class="usb-clear-btn" data-filter-clear hidden>
+      <i class="fa-solid fa-xmark"></i>
+      <span>{{localize "pf2e-unified-spellbook.Filter.Clear"}}</span>
     </button>
   </div>
 </div>
@@ -127,6 +128,7 @@
           </div>
 
           <div class="defense">{{localize "pf2e-unified-spellbook.Defense"}}</div>
+          <div class="area">{{localize "pf2e-unified-spellbook.Area"}}</div>
 
           {{!-- Column header: "Uses" for innate, "Range" for all others ── --}}
           {{#if (unifiedEq slotInfo.type "innate")}}
@@ -192,9 +194,6 @@
             <h4 class="name">
               <a data-action="toggle-summary">{{name}}</a>
               <span class="action-glyph">{{actions}}</span>
-              {{#if areaLabel}}
-                <span class="usb-area-badge" data-tooltip="{{areaLabel}}">{{areaLabel}}</span>
-              {{/if}}
               {{#if isFocusCantrip}}
                 <span class="usb-cantrip-badge">Cantrip</span>
               {{/if}}
@@ -205,6 +204,27 @@
             {{#each defenses}}
               <span class="usb-defense-badge is-{{key}}">{{label}}</span>
             {{/each}}
+          </div>
+
+          <div class="area"{{#if areaLabel}} data-tooltip="{{areaLabel}}"{{/if}}>
+            {{#if areaLabel}}
+              <span class="usb-area-value">
+                {{#if (unifiedEq areaType "emanation")}}
+                  <svg class="usb-area-icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm0 4a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z"/></svg>
+                {{else if (unifiedEq areaType "burst")}}
+                  <svg class="usb-area-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="currentColor"/></svg>
+                {{else if (unifiedEq areaType "cone")}}
+                  <svg class="usb-area-icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2.5 2.5A11 11 0 0 1 13.5 13.5H2.5Z"/></svg>
+                {{else if (unifiedEq areaType "line")}}
+                  <svg class="usb-area-icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="7" width="13" height="2" rx="0.75" fill="currentColor"/></svg>
+                {{else if (unifiedOr (unifiedEq areaType "cube") (unifiedEq areaType "square"))}}
+                  <svg class="usb-area-icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="1" fill="currentColor"/></svg>
+                {{else if (unifiedEq areaType "cylinder")}}
+                  <svg class="usb-area-icon" viewBox="0 0 16 16" aria-hidden="true"><ellipse cx="8" cy="4" rx="5.5" ry="2.2" fill="currentColor"/><path fill="currentColor" d="M2.5 5.4V12c0 1.22 2.46 2.2 5.5 2.2s5.5-.98 5.5-2.2V5.4c-1.26.86-3.25 1.3-5.5 1.3s-4.24-.44-5.5-1.3Z"/></svg>
+                {{/if}}
+                <span>{{areaShortLabel}}</span>
+              </span>
+            {{/if}}
           </div>
 
           {{!-- Range / Uses column ────────────────────────────────────────── --}}

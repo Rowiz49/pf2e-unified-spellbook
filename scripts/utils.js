@@ -165,7 +165,7 @@ export function getDefenses(spell) {
 }
 
 /**
- * Derives the display defense string for a spell (comma-separated if multiple).
+ * Derives the display defense string for a spell (slash-separated if multiple).
  *
  * @param {Item} spell - A PF2e spell item document.
  * @returns {string}
@@ -184,22 +184,9 @@ export function getDefense(spell) {
  * @returns {string}
  */
 export function getDefenseTypes(spell) {
-  const keys = [];
-
-  const isAttack =
-    spell.system?.defense?.passive?.statistic === "ac" ||
-    spell.system?.traits?.value?.includes("attack");
-  if (isAttack) keys.push("ac");
-
-  const saveStat = spell.system?.defense?.save?.statistic;
-  if (saveStat) {
-    const normalized = String(saveStat).toLowerCase();
-    if (["fortitude", "reflex", "will"].includes(normalized)) {
-      keys.push(normalized);
-    }
-  }
-
-  return keys.join(" ");
+  return getDefenses(spell)
+    .map((d) => d.key)
+    .join(" ");
 }
 
 /**
@@ -239,6 +226,52 @@ export function getSpellRangeFeet(spell) {
   }
 
   return 0;
+}
+
+/**
+ * Extracts structured area display metadata for a spell (template type,
+ * compact `"20 ft."` text for icon display, and full label for tooltips).
+ *
+ * @param {Object|string|null|undefined} area - `spell.system.area` value.
+ * @returns {{ type: string, label: string, shortLabel: string }}
+ */
+export function getSpellAreaInfo(area) {
+  const label = formatSpellArea(area);
+  if (!label) return { type: "", label: "", shortLabel: "" };
+
+  const knownTypes = new Set([
+    "emanation",
+    "burst",
+    "cone",
+    "line",
+    "cube",
+    "square",
+    "cylinder",
+  ]);
+
+  let type = "";
+  let value = null;
+
+  if (typeof area === "object" && area !== null) {
+    const rawType = String(area.type ?? "").toLowerCase().trim();
+    if (knownTypes.has(rawType)) type = rawType;
+    if (area.value != null && String(area.value).trim() !== "") {
+      value = area.value;
+    }
+  }
+
+  if (!type) {
+    const match = label
+      .toLowerCase()
+      .match(/(\d+)\s*-?\s*ft\.?\s+(emanation|burst|cone|line|cube|square|cylinder)\b/);
+    if (match) {
+      value = value ?? match[1];
+      type = match[2];
+    }
+  }
+
+  const shortLabel = type && value != null ? `${value} ft.` : label;
+  return { type, label, shortLabel };
 }
 
 /**

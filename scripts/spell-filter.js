@@ -8,6 +8,7 @@
 
 /**
  * @typedef {Object} SpellFilterState
+ * @property {boolean}     expanded      - Whether the filter bar is currently expanded.
  * @property {string}      query         - Live search query matched against name and traits.
  * @property {string|null} action        - Active casting time filter ("1"|"2"|"3"|"reaction"|null).
  * @property {string|null} defense       - Active defense filter ("ac"|"fortitude"|"reflex"|"will"|null).
@@ -21,11 +22,12 @@
 const filterStateByActor = new Map();
 
 /**
- * Returns a fresh default filter state.
+ * Returns a fresh default filter state (collapsed by default).
  * @returns {SpellFilterState}
  */
 function createDefaultState() {
   return {
+    expanded: false,
     query: "",
     action: null,
     defense: null,
@@ -70,7 +72,19 @@ function isAnyFilterActive(state) {
  * @param {HTMLElement}      filterBar
  * @param {SpellFilterState} state
  */
-function syncFilterControls(filterBar, state) {
+function syncFilterControls(filterBar, toggleBtn, state) {
+  const activeFilters = isAnyFilterActive(state);
+  const searchRow = filterBar.querySelector(".usb-filter-top");
+  if (searchRow) {
+    searchRow.hidden = !state.expanded;
+  }
+
+  if (toggleBtn) {
+    toggleBtn.classList.toggle("active", state.expanded);
+    toggleBtn.classList.toggle("has-filters", Boolean(state.query.trim()));
+    toggleBtn.setAttribute("aria-expanded", String(state.expanded));
+  }
+
   const searchInput = filterBar.querySelector(".usb-search-input");
   if (searchInput && searchInput.value !== state.query) {
     searchInput.value = state.query;
@@ -114,7 +128,7 @@ function syncFilterControls(filterBar, state) {
 
   const clearBtn = filterBar.querySelector("[data-filter-clear]");
   if (clearBtn) {
-    clearBtn.hidden = !isAnyFilterActive(state);
+    clearBtn.hidden = !activeFilters;
   }
 }
 
@@ -239,20 +253,35 @@ export function registerFilterListeners(actor, html) {
 
   const filterBar = root.querySelector(".usb-filter-bar");
   const listEl = root.querySelector("ol.unified-spell-list");
+  const toggleBtn = root.querySelector(".usb-filter-toggle");
   if (!filterBar || !listEl) return;
 
   const state = getFilterState(actor.id);
 
   const update = () => {
-    syncFilterControls(filterBar, state);
+    syncFilterControls(filterBar, toggleBtn, state);
     applyFilters(filterBar, listEl, state);
   };
+
+  // Toolbar search toggle button
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", () => {
+      state.expanded = !state.expanded;
+      syncFilterControls(filterBar, toggleBtn, state);
+      if (state.expanded) {
+        filterBar.querySelector(".usb-search-input")?.focus();
+      }
+    });
+  }
 
   // Search input
   const searchInput = filterBar.querySelector(".usb-search-input");
   if (searchInput) {
     searchInput.addEventListener("input", () => {
       state.query = searchInput.value;
+      if (toggleBtn) {
+        toggleBtn.classList.toggle("has-filters", Boolean(state.query.trim()));
+      }
       applyFilters(filterBar, listEl, state);
     });
 
@@ -316,7 +345,8 @@ export function registerFilterListeners(actor, html) {
 
     const clearBtn = event.target.closest("[data-filter-clear]");
     if (clearBtn) {
-      Object.assign(state, createDefaultState());
+      const wasExpanded = state.expanded;
+      Object.assign(state, createDefaultState(), { expanded: wasExpanded });
       update();
     }
   });
