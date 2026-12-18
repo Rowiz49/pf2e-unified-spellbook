@@ -545,3 +545,56 @@ body.usb-defense-colorblind .unified-spell-list .usb-defense-badge.is-will {
   color: var(--color-text-dark-secondary, #555);
   list-style: none;
 }
+
+.usb-header-name {
+  min-width: 0;          /* allows the flex item to shrink below its content */
+  overflow: hidden;
+  flex-wrap: nowrap;
+  align-items: center;
+}
+
+.usb-entry-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.usb-slot-info {
+  flex: 0 0 auto;        /* never shrink the slot inputs */
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.usb-slot-info input[type="number"] {
+  width: 2.2em;
+  padding: 0 2px;
+  text-align: center;
+}
+
+.header-row .usb-header-name {
+  display: flex;
+  flex-wrap: nowrap;          /* never drop to a second line */
+  justify-content: flex-start;/* pack children together, no space-between */
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.header-row .usb-entry-name {
+  flex: 0 1 auto;             /* natural width: no growing, shrinks only if needed */
+  min-width: 0;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.header-row .usb-slot-info {
+  flex: 0 0 auto;             /* sits right after the name, never compressed */
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
