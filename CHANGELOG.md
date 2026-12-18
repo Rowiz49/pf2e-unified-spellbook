@@ -4,6 +4,7 @@
 - Added a search bar.
 - Added an option menu to show an optional Area column and optional badge colors to the defense column.
 - Internationalization of new features.
+
 Thanks to [@chazpls](https://github.com/chazpls) for the contribution!
 
 # 2.6.1
