@@ -62,6 +62,7 @@
     }
   ],
   "esmodules": ["scripts/main.js"],
+  "styles": ["styles/unified-spellbook.css"],
   "flags": {},
   "url": "",
   "manifest": "",

@@ -1,5 +1,6 @@
 import { registerAnimistListeners } from "./pf2e-dailies/animist.js";
 import { registerStaffListeners } from "./pf2e-dailies/staves.js";
+import { registerFilterListeners } from "./spell-filter.js";
 
 /**
  * Registers event listeners for the unified spell list.
@@ -40,4 +41,5 @@ export function registerEventListeners(actor, html) {
 
   registerStaffListeners(actor, html);
   registerAnimistListeners(actor, html);
+  registerFilterListeners(actor, html);
 }

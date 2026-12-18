@@ -1,7 +1,7 @@
 import { extractSpells } from "./spell-extractor.js";
 import { registerEventListeners } from "./spell-slot-listeners.js";
 import { getOrdinalLabel } from "./utils.js";
-import { addSettings } from "./settings.js";
+import { addSettings, openQuickSettingsDialog } from "./settings.js";
 /** Path to the Handlebars template used to render the unified spell list. */
 const TEMPLATE_PATH =
   "modules/pf2e-unified-spellbook/templates/unified-spell-list.hbs";
@@ -118,18 +118,28 @@ async function onRenderCreatureSheet(sheet, html) {
   // Read the persisted view preference. Defaults to false (default view).
   const unified = actor.getFlag(FLAG_SCOPE, FLAG_KEY) ?? false;
 
-  const toggleBtn = $(`
-    <button type="button" class="blue" style="
-      display: flex; align-items: center; gap: 6px;
-      margin: 4px 8px 6px; width: calc(100% - 16px);
-      padding: 4px 8px; font-size: 0.85em;
-    ">
-      <i class="fa-solid ${unified ? "fa-list" : "fa-book"}"></i>
-      <span>${unified ? game.i18n.localize("pf2e-unified-spellbook.DefaultView") : game.i18n.localize("pf2e-unified-spellbook.UnifiedView")}</span>
-    </button>
+  const toolbar = $(`
+    <div class="usb-toolbar">
+      <button type="button" class="blue usb-view-toggle">
+        <i class="fa-solid ${unified ? "fa-list" : "fa-book"}"></i>
+        <span>${unified ? game.i18n.localize("pf2e-unified-spellbook.DefaultView") : game.i18n.localize("pf2e-unified-spellbook.UnifiedView")}</span>
+      </button>
+      ${
+        unified
+          ? `
+        <button type="button" class="blue usb-icon-btn usb-filter-toggle" data-tooltip="${game.i18n.localize("pf2e-unified-spellbook.Filter.ToggleHint")}">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+        <button type="button" class="blue usb-icon-btn usb-settings-btn" data-tooltip="${game.i18n.localize("pf2e-unified-spellbook.QuickSettingsHint")}">
+          <i class="fa-solid fa-gear"></i>
+        </button>
+      `
+          : ""
+      }
+    </div>
   `);
 
-  defaultList.before(toggleBtn);
+  defaultList.before(toolbar);
   defaultList.before(unifiedEl);
 
   // Apply the persisted state immediately on render.
@@ -138,11 +148,15 @@ async function onRenderCreatureSheet(sheet, html) {
     addEntryBtn.hide();
     unifiedEl.show();
     registerEventListeners(actor, html);
+
+    toolbar.find(".usb-settings-btn").on("click", () => {
+      openQuickSettingsDialog(MODULE_ID);
+    });
   }
 
   // On click, flip the flag. The flag update triggers a sheet re-render,
   // which re-runs this hook with the new value — no manual DOM toggling needed.
-  toggleBtn.on("click", () => {
+  toolbar.find(".usb-view-toggle").on("click", () => {
     actor.setFlag(FLAG_SCOPE, FLAG_KEY, !unified);
   });
 }

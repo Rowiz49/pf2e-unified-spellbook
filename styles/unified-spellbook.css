@@ -1,0 +1,600 @@
+/* ==========================================================================
+   Unified Spellbook Toolbar, Filter Bar, Area Column & Defense Badges (PF2e)
+   ========================================================================== */
+
+.unified-spell-list [hidden],
+.usb-filter-bar[hidden],
+.usb-filter-bar [hidden] {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   Top Toolbar (View Toggle + Search Toggle + Settings Gear)
+   -------------------------------------------------------------------------- */
+
+.usb-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 4px 8px 6px;
+}
+
+.usb-toolbar button.usb-view-toggle {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 4px 8px;
+  font-size: 0.85em;
+}
+
+.usb-toolbar button.usb-icon-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 28px;
+  min-width: 28px;
+  margin: 0;
+  padding: 4px 0;
+  font-size: 0.85em;
+}
+
+.usb-toolbar button.usb-filter-toggle.active {
+  filter: brightness(1.18);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+}
+
+.usb-toolbar button.usb-filter-toggle.has-filters::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffb000;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+
+/* --------------------------------------------------------------------------
+   Collapsible Filter Bar
+   -------------------------------------------------------------------------- */
+
+.usb-filter-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0 8px 6px;
+  padding: 0.42rem 0.5rem;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.045);
+  border: 1px solid rgba(0, 0, 0, 0.14);
+}
+
+.usb-filter-top {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.usb-search-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.usb-search-wrap i {
+  position: absolute;
+  left: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.74rem;
+  color: var(--color-text-dark-secondary, #666);
+  pointer-events: none;
+}
+
+.usb-filter-bar input.usb-search-input {
+  width: 100%;
+  height: 26px;
+  margin: 0;
+  padding: 0.15rem 0.5rem 0.15rem 1.65rem;
+  border-radius: 4px;
+  border: 1px solid rgba(0, 0, 0, 0.22);
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--color-text-dark-primary, #191813);
+  font-size: 0.78rem;
+  box-shadow: none;
+}
+
+.usb-filter-bar input.usb-search-input:focus {
+  outline: none;
+  border-color: var(--color-pf-primary, #5e0000);
+  box-shadow: 0 0 0 2px rgba(94, 0, 0, 0.12);
+}
+
+.usb-filter-bar button.usb-clear-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  width: auto;
+  height: 23px;
+  min-height: 23px;
+  margin: 0;
+  padding: 0 0.45rem;
+  border-radius: 4px;
+  border: 1px solid rgba(94, 0, 0, 0.3);
+  background: rgba(94, 0, 0, 0.08);
+  color: var(--color-pf-primary, #5e0000);
+  font-size: 0.71rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.1s ease, color 0.1s ease, border-color 0.1s ease;
+}
+
+.usb-filter-bar button.usb-clear-btn:hover {
+  background: var(--color-pf-primary, #5e0000);
+  border-color: var(--color-pf-primary, #5e0000);
+  color: #fff;
+  box-shadow: none;
+}
+
+/* --------------------------------------------------------------------------
+   Filter Pills
+   -------------------------------------------------------------------------- */
+
+.usb-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.usb-pill-group {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  flex-shrink: 0;
+}
+
+.usb-filter-bar button.usb-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  height: 23px;
+  min-height: 23px;
+  margin: 0;
+  padding: 0 0.46rem;
+  border: none;
+  border-right: 1px solid rgba(0, 0, 0, 0.14);
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.58);
+  color: var(--color-text-dark-secondary, #4b4a44);
+  font-size: 0.71rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.1s ease, color 0.1s ease, border-color 0.1s ease;
+}
+
+.usb-pill-group button.usb-pill-btn:last-child {
+  border-right: none;
+}
+
+.usb-filter-bar button.usb-pill-btn.usb-pill-standalone {
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+.usb-filter-bar button.usb-pill-btn:hover {
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--color-text-dark-primary, #191813);
+  box-shadow: none;
+}
+
+/* Action-glyph filter buttons */
+.usb-filter-bar button.usb-pill-btn.is-action {
+  padding: 0 0.42rem;
+}
+
+.usb-filter-bar button.usb-pill-btn.is-action .action-glyph {
+  font-size: 0.96rem;
+  line-height: 1;
+}
+
+/* Active filter pill states (default) */
+.usb-filter-bar button.usb-pill-btn.active {
+  background: var(--color-pf-primary, #5e0000);
+  color: #fff;
+}
+
+.usb-filter-bar button.usb-pill-btn.is-ac.active {
+  background: #8b1414;
+  color: #fff;
+}
+
+.usb-filter-bar button.usb-pill-btn.is-fortitude.active {
+  background: #c25700;
+  color: #fff;
+}
+
+.usb-filter-bar button.usb-pill-btn.is-reflex.active {
+  background: #1f7a42;
+  color: #fff;
+}
+
+.usb-filter-bar button.usb-pill-btn.is-will.active {
+  background: #6d38a8;
+  color: #fff;
+}
+
+.usb-filter-bar button.usb-pill-btn.is-area.active {
+  background: #8a5600;
+  border-color: #8a5600;
+  color: #fff;
+}
+
+.usb-filter-bar button.usb-pill-btn.is-range.active {
+  background: #2b578a;
+  color: #fff;
+}
+
+.usb-filter-bar button.usb-pill-btn.is-offensive.active {
+  background: #8b1414;
+  color: #fff;
+}
+
+.usb-filter-bar button.usb-pill-btn.is-support.active {
+  background: #1d6442;
+  color: #fff;
+}
+
+.usb-filter-bar button.usb-pill-btn.is-available.active {
+  background: #2f5d50;
+  border-color: #2f5d50;
+  color: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   Spell Table Columns (Defense | Area | Range)
+   -------------------------------------------------------------------------- */
+
+.unified-spell-list ol.spell-list > li.header-row,
+.unified-spell-list ol.spell-list > li.spell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 5.4rem 4.1rem 4.6rem auto 3.8rem;
+  align-items: center;
+  column-gap: 0.35rem;
+}
+
+body.usb-hide-area-column .unified-spell-list ol.spell-list > li.header-row,
+body.usb-hide-area-column .unified-spell-list ol.spell-list > li.spell {
+  grid-template-columns: minmax(0, 1fr) 5.4rem 4.6rem auto 3.8rem;
+}
+
+body.usb-hide-area-column .unified-spell-list ol.spell-list > li.header-row > .area,
+body.usb-hide-area-column .unified-spell-list ol.spell-list > li.spell > .area {
+  display: none !important;
+}
+
+.unified-spell-list ol.spell-list > li.spell > .item-summary {
+  grid-column: 1 / -1;
+}
+
+.unified-spell-list ol.spell-list > li.header-row > .area,
+.unified-spell-list ol.spell-list > li.spell > .area {
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.unified-spell-list ol.spell-list > li.spell > .area {
+  font-size: var(--font-size-12, 0.75rem);
+  color: var(--color-text-dark-secondary, inherit);
+}
+
+.unified-spell-list .usb-area-value {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.22rem;
+}
+
+.unified-spell-list .usb-area-icon {
+  width: 0.85em;
+  height: 0.85em;
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+/* --------------------------------------------------------------------------
+   Spell Row Defense Display
+   Default ("As System"): matches native PF2e plain text style
+   -------------------------------------------------------------------------- */
+
+.unified-spell-list .usb-defense-cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.15rem;
+}
+
+.unified-spell-list .usb-defense-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.unified-spell-list .usb-defense-badge + .usb-defense-badge::before {
+  content: "/ ";
+  opacity: 0.65;
+}
+
+.unified-spell-list .usb-cantrip-badge {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.25rem;
+  padding: 0.04rem 0.34rem;
+  border-radius: 3px;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.25;
+  background: var(--color-background-info);
+  color: var(--color-text-info);
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Defense Badge Mode: Color-Coded
+   -------------------------------------------------------------------------- */
+
+body.usb-defense-colored .unified-spell-list .usb-defense-cell,
+body.usb-defense-colorblind .unified-spell-list .usb-defense-cell {
+  gap: 0.2rem;
+}
+
+body.usb-defense-colored .unified-spell-list .usb-defense-badge,
+body.usb-defense-colorblind .unified-spell-list .usb-defense-badge {
+  padding: 0.06rem 0.36rem;
+  border-radius: 3px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+}
+
+body.usb-defense-colored .unified-spell-list .usb-defense-badge + .usb-defense-badge::before,
+body.usb-defense-colorblind .unified-spell-list .usb-defense-badge + .usb-defense-badge::before {
+  content: none;
+}
+
+body.usb-defense-colored .unified-spell-list .usb-defense-badge.is-ac {
+  background: rgba(158, 27, 27, 0.14);
+  color: #8b1414;
+  border: 1px solid rgba(158, 27, 27, 0.32);
+}
+
+body.usb-defense-colored .unified-spell-list .usb-defense-badge.is-fortitude {
+  background: rgba(217, 107, 12, 0.14);
+  color: #a84b00;
+  border: 1px solid rgba(217, 107, 12, 0.34);
+}
+
+body.usb-defense-colored .unified-spell-list .usb-defense-badge.is-reflex {
+  background: rgba(34, 139, 74, 0.13);
+  color: #1b6b3a;
+  border: 1px solid rgba(34, 139, 74, 0.32);
+}
+
+body.usb-defense-colored .unified-spell-list .usb-defense-badge.is-will {
+  background: rgba(124, 68, 189, 0.13);
+  color: #5e2d91;
+  border: 1px solid rgba(124, 68, 189, 0.32);
+}
+
+/* --------------------------------------------------------------------------
+   Defense Badge Mode: Color-Blind Friendly (IBM Safe Palette)
+   (#648FFF, #785EF0, #DC267F, #FE6100, #FFB000)
+   -------------------------------------------------------------------------- */
+
+body.usb-defense-colorblind .usb-filter-bar button.usb-pill-btn.is-ac.active,
+body.usb-defense-colorblind .usb-filter-bar button.usb-pill-btn.is-offensive.active {
+  background: #DC267F;
+  color: #fff;
+}
+
+body.usb-defense-colorblind .usb-filter-bar button.usb-pill-btn.is-fortitude.active {
+  background: #FE6100;
+  color: #191813;
+}
+
+body.usb-defense-colorblind .usb-filter-bar button.usb-pill-btn.is-reflex.active,
+body.usb-defense-colorblind .usb-filter-bar button.usb-pill-btn.is-range.active,
+body.usb-defense-colorblind .usb-filter-bar button.usb-pill-btn.is-support.active {
+  background: #648FFF;
+  color: #111827;
+}
+
+body.usb-defense-colorblind .usb-filter-bar button.usb-pill-btn.is-available.active {
+  background: #648FFF;
+  border-color: #3d6be6;
+  color: #111827;
+}
+
+body.usb-defense-colorblind .usb-filter-bar button.usb-pill-btn.is-will.active {
+  background: #785EF0;
+  color: #fff;
+}
+
+body.usb-defense-colorblind .usb-filter-bar button.usb-pill-btn.is-area.active {
+  background: #FFB000;
+  border-color: #d49200;
+  color: #191813;
+}
+
+body.usb-defense-colorblind .unified-spell-list .usb-defense-badge.is-ac {
+  background: rgba(220, 38, 127, 0.13);
+  color: #a3145b;
+  border: 1px solid rgba(220, 38, 127, 0.42);
+}
+
+body.usb-defense-colorblind .unified-spell-list .usb-defense-badge.is-fortitude {
+  background: rgba(254, 97, 0, 0.14);
+  color: #b54300;
+  border: 1px solid rgba(254, 97, 0, 0.45);
+}
+
+body.usb-defense-colorblind .unified-spell-list .usb-defense-badge.is-reflex {
+  background: rgba(100, 143, 255, 0.16);
+  color: #1f4db8;
+  border: 1px solid rgba(100, 143, 255, 0.48);
+}
+
+body.usb-defense-colorblind .unified-spell-list .usb-defense-badge.is-will {
+  background: rgba(120, 94, 240, 0.14);
+  color: #4f35bd;
+  border: 1px solid rgba(120, 94, 240, 0.42);
+}
+
+/* --------------------------------------------------------------------------
+   Quick Settings Dialog
+   -------------------------------------------------------------------------- */
+
+.usb-quick-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0.25rem 0;
+}
+
+.usb-settings-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.usb-settings-divider {
+  padding-top: 0.55rem;
+  border-top: 1px solid rgba(128, 128, 128, 0.25);
+}
+
+.usb-settings-heading {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.usb-settings-hint {
+  margin: 0;
+  font-size: 0.82rem;
+  opacity: 0.82;
+}
+
+.usb-settings-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.usb-settings-option {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: 4px;
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  cursor: pointer;
+  font-size: 0.88rem;
+}
+
+.usb-settings-option:hover {
+  background: rgba(128, 128, 128, 0.08);
+}
+
+.usb-settings-option input[type="radio"] {
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Empty State
+   -------------------------------------------------------------------------- */
+
+.unified-spell-list li.usb-empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 1.4rem 0.75rem;
+  font-size: 0.84rem;
+  font-style: italic;
+  color: var(--color-text-dark-secondary, #555);
+  list-style: none;
+}
+
+.usb-header-name {
+  min-width: 0;          /* allows the flex item to shrink below its content */
+  overflow: hidden;
+  flex-wrap: nowrap;
+  align-items: center;
+}
+
+.usb-entry-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.usb-slot-info {
+  flex: 0 0 auto;        /* never shrink the slot inputs */
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.usb-slot-info input[type="number"] {
+  width: 2.2em;
+  padding: 0 2px;
+  text-align: center;
+}
+
+.header-row .usb-header-name {
+  display: flex;
+  flex-wrap: nowrap;          /* never drop to a second line */
+  justify-content: flex-start;/* pack children together, no space-between */
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.header-row .usb-entry-name {
+  flex: 0 1 auto;             /* natural width: no growing, shrinks only if needed */
+  min-width: 0;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.header-row .usb-slot-info {
+  flex: 0 0 auto;             /* sits right after the name, never compressed */
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
